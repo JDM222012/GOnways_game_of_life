@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"strings"
+	"strconv"
 	// "log"
 )
 
@@ -31,17 +32,41 @@ func main() {
 		{"*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", },
 		{"*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", },
 	}
+	printboard(board)
+	veeder := bufio.NewReader(os.Stdin)
+	fmt.Print("Choose amount of neighbors to cause birth (0-8, 23 is two and three, not twenty-three, type 3 for the default): ")
+	rulestringB, _ := veeder.ReadString('\n')
+	rulestringB = strings.TrimSpace(rulestringB)
+	fmt.Print("Choose amount of neighbors to survive (type 23 for the default): ")
+	rulestringS, _ := veeder.ReadString('\n')
+	rulestringS = strings.TrimSpace(rulestringS)
+	ruleintB, _ := strconv.Atoi(rulestringB)
+	ruleintS, _ := strconv.Atoi(rulestringS)
+	fmt.Printf("Rulestring selected: B%v/S%v\n", rulestringB, rulestringS)
+	ruleslicedS := parse(ruleintS)
+	ruleslicedB := parse(ruleintB)
+	fmt.Println(ruleslicedS, ruleslicedB)
+}
+
+func printboard(board [20][20]string) {
 	for row := 0; row < 20; row++ {
 		for col := 0; col < 20; col++ {
 			fmt.Print(board[col][row], " ")
 		}
 		fmt.Print("\n")
 	}
-	veeder := bufio.NewReader(os.Stdin)
-	fmt.Print("Choose amount of neighbors to cause birth (0-8, 23 is two and three, not twenty-three): ")
-	rulestringB, _ := veeder.ReadString('\n')
-	rulestringB = strings.TrimSpace(rulestringB)
-	fmt.Print("Choose amount of neighbors to survive: ")
-	rulestringS, _ := veeder.ReadString('\n')	
-	fmt.Printf("Rulestring selected: B%v/S%v", rulestringB, rulestringS)
+}
+
+func parse(B int) []int {
+	slice := []int{}
+	for B > 0 {
+		slice = append(slice, B%10)
+		B /= 10
+	}
+
+	result := []int{}
+	for i := range slice {
+		result = append(result, slice[len(slice)-1-i])
+	}
+	return result
 }
