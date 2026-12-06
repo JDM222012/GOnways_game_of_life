@@ -9,9 +9,11 @@ import (
 	"strings"
 	"time"
 
+	// "log"
+
 	"github.com/fatih/color"
 	"github.com/inancgumus/screen"
-	// "log"
+	// "github.com/mattn/go-tty/v2"
 )
 
 func main() {
