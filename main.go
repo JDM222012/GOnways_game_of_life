@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/fatih/color"
 	"github.com/inancgumus/screen"
 	// "log"
 )
@@ -91,6 +92,7 @@ func randomize(board [20][20]string) [20][20]string {
 }
 
 func iterate(board [20][20]string, sliceS, sliceB []int) {
+	c := color.New(color.FgCyan)
 	for i := 0; ; i++ {
 		ford := board
 		for row := 0; row < 20; row++ {
@@ -265,11 +267,17 @@ func iterate(board [20][20]string, sliceS, sliceB []int) {
 			break
 		}
 		board = ford
+		lord := board
 		time.Sleep(1 * time.Second)
 		screen.Clear()
 		// for row := 0; row < 20; row++ {
 		for col := 0; col < 20; col++ {
-			fmt.Println(board[col])
+			for row := 0; row < 20; row++ {
+				if board[col][row] == "o" {
+					lord[col][row] = c.Sprint(lord[col][row])
+				}
+			}
+			fmt.Println(lord[col])
 		}
 		//}
 	}
