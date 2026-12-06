@@ -262,8 +262,19 @@ func iterate(board [20][20]string, sliceS, sliceB []int) {
 			}
 		}
 		if ford == board {
-			fmt.Printf("instance lasted: %v generations", i)
-			fmt.Print("\n")
+			stink := 0
+			for col := 0; col < 20; col++ {
+				for row := 0; row < 20; row++ {
+					if board[col][row] == "o" {
+						stink++
+					}
+				}
+			}
+			if stink >= 1 {
+				fmt.Printf("Stagnant life detected! this game lasted: %v generations\n", i)
+			} else {
+				fmt.Printf("No life detected! this game lasted: %v generations\n", i)
+			}
 			break
 		}
 		board = ford
