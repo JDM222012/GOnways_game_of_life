@@ -92,7 +92,7 @@ func randomize(board [20][20]string) [20][20]string {
 }
 
 func iterate(board [20][20]string, sliceS, sliceB []int) {
-	c := color.New(color.FgCyan)
+	c := color.New(color.FgHiCyan)
 	for i := 0; ; i++ {
 		ford := board
 		for row := 0; row < 20; row++ {
