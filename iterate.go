@@ -199,12 +199,8 @@ func iterate(board [20][20]string, sliceS, sliceB []int, speed float64) {
 		pppp := false
 		for poops := range bloop {
 			if bloop[poops] == sloop {
-				fmt.Printf("Repeating life detected! this game lasted: %v generations\n", i)
 				pppp = true
 			}
-		}
-		if pppp {
-			break
 		}
 		bloop = append(bloop, board)
 		board = ford
@@ -220,6 +216,10 @@ func iterate(board [20][20]string, sliceS, sliceB []int, speed float64) {
 				}
 			}
 			fmt.Println(lord[col])
+		}
+		if pppp {
+			fmt.Printf("Repeating life detected! this game lasted: %v generations\n", i)
+			break
 		}
 		time.Sleep(blook)
 	}
