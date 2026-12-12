@@ -17,6 +17,16 @@ import (
 )
 
 func main() {
+	fmt.Println(`__        __   _                            _        `)
+	fmt.Println(`\ \      / /__| | ___ ___  _ __ ___   ___  | |_ ___  `)
+	fmt.Println(` \ \ /\ / / _ \ |/ __/ _ \| '_ ' _ \ / _ \ | __/ _ \ `)
+	fmt.Println(`  \ V  V /  __/ | (_| (_) | | | | | |  __/ | || (_) |`)
+	fmt.Println(`  _\_/\_/ \___|_|\___\___/|_| |_| |_|\___|_ \__\___/ `)
+	fmt.Println(` / ___| ___  _ ____      ____ _ _   _ ___| | |       `)
+	fmt.Println(`| |  _ / _ \| '_ \ \ /\ / / _' | | | / __| | |       `)
+	fmt.Println(`| |_| | (_) | | | \ V  V / (_| | |_| \__ \_|_|       `)
+	fmt.Println(` \____|\___/|_| |_|\_/\_/ \__,_|\__, |___(_|_)       `)
+	fmt.Println(`                                |___/                `)
 	board := [20][20]string{
 		{"*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*"},
 		{"*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*"},
@@ -39,31 +49,45 @@ func main() {
 		{"*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*"},
 		{"*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*", "*"},
 	}
-	//printboard(board)
 	veeder := bufio.NewReader(os.Stdin)
-	fmt.Print("Choose amount of neighbors to cause birth (0-8, 23 is two and three, not twenty-three, type 3 for the default): ")
+	ruleintBB := 3
+	ruleintSS := 23
+	speedd := 1.0
+	fmt.Print("Choose amount of neighbors to cause birth (0-8, 23 is two and three, not twenty-three, default is 3): ")
 	rulestringB, _ := veeder.ReadString('\n')
 	rulestringB = strings.TrimSpace(rulestringB)
-	fmt.Print("Choose amount of neighbors to survive (type 23 for the default): ")
+	fmt.Print("Choose amount of neighbors to survive (default is 23): ")
 	rulestringS, _ := veeder.ReadString('\n')
 	rulestringS = strings.TrimSpace(rulestringS)
-	ruleintB, _ := strconv.Atoi(rulestringB)
-	ruleintS, _ := strconv.Atoi(rulestringS)
+	ruleintB, errB := strconv.Atoi(rulestringB)
+	ruleintS, errS := strconv.Atoi(rulestringS)
 	fmt.Printf("Rulestring selected: B%v/S%v\n", rulestringB, rulestringS)
 	ruleslicedS := parse(ruleintS)
 	ruleslicedB := parse(ruleintB)
-	board = randomize(board)
-	iterate(board, ruleslicedS, ruleslicedB)
-}
-
-/* func printboard(board [20][20]string) {
-	for row := 0; row < 20; row++ {
-		for col := 0; col < 20; col++ {
-			fmt.Print(board[col][row], " ")
-		}
-		fmt.Print("\n")
+	fmt.Print("Choose speed (default is 1): ")
+	speedstring, _ := veeder.ReadString('\n')
+	speedstring = strings.TrimSpace(speedstring)
+	speed, errP := strconv.ParseFloat(speedstring, 32)
+	if errB != nil {
+		ruleslicedB = parse(ruleintBB)
 	}
-} */
+	if errS != nil {
+		ruleslicedS = parse(ruleintSS)
+	}
+	if errP != nil {
+		speed = speedd
+	}
+	speedo := float64(speed)
+	board = randomize(board)
+	screen.Clear()
+	for i := 0; ; i++ {
+		fmt.Println("\n")
+		if i > 10000 {
+			break
+		}
+	}
+	iterate(board, ruleslicedS, ruleslicedB, speedo)
+}
 
 func parse(B int) []int {
 	slice := []int{}
@@ -93,7 +117,8 @@ func randomize(board [20][20]string) [20][20]string {
 	return board
 }
 
-func iterate(board [20][20]string, sliceS, sliceB []int) {
+func iterate(board [20][20]string, sliceS, sliceB []int, speed float64) {
+	var bloop [][20][20]string
 	c := color.New(color.FgHiCyan)
 	for i := 0; ; i++ {
 		ford := board
@@ -279,11 +304,24 @@ func iterate(board [20][20]string, sliceS, sliceB []int) {
 			}
 			break
 		}
+		sloop := board
+		pppp := false
+		for poops := range bloop {
+			if bloop[poops] == sloop {
+				fmt.Printf("Repeating life detected! this game lasted: %v generations\n", i)
+				pppp = true
+			}
+		}
+		if pppp {
+			break
+		}
+		bloop = append(bloop, board)
 		board = ford
 		lord := board
-		time.Sleep(1 * time.Second)
+		shtick := speed * float64(time.Second)
+		blook := time.Duration(shtick)
+		// time.Sleep(blook)
 		screen.Clear()
-		// for row := 0; row < 20; row++ {
 		for col := 0; col < 20; col++ {
 			for row := 0; row < 20; row++ {
 				if board[col][row] == "o" {
@@ -292,6 +330,6 @@ func iterate(board [20][20]string, sliceS, sliceB []int) {
 			}
 			fmt.Println(lord[col])
 		}
-		//}
+		time.Sleep(blook)
 	}
 }
