@@ -99,9 +99,9 @@ func randomize(board [20][20]string) [20][20]string {
 		for col := 0; col < 20; col++ {
 			bling := rand.Intn(2)
 			if bling == 1 {
-				board[col][row] = "o"
+				board[col][row] = "★"
 			} else {
-				board[col][row] = "*"
+				board[col][row] = "☆"
 			}
 		}
 	}

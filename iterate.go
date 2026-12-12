@@ -19,161 +19,161 @@ func iterate(board [20][20]string, sliceS, sliceB []int, speed float64) {
 				switch {
 				case col == 0 && row == 0: /* top left iirc */
 					// nothing - 1
-					if board[col+1][row+1] == "o" {
+					if board[col+1][row+1] == "★" {
 						blink++
 					}
-					if board[col][row+1] == "o" {
+					if board[col][row+1] == "★" {
 						blink++
 					}
-					if board[col+1][row] == "o" {
+					if board[col+1][row] == "★" {
 						blink++
 					}
 				case col == 19 && row == 0: /* top right? */
 					// no col + or row -
-					if board[col-1][row] == "o" {
+					if board[col-1][row] == "★" {
 						blink++
 					}
-					if board[col-1][row+1] == "o" {
+					if board[col-1][row+1] == "★" {
 						blink++
 					}
-					if board[col][row+1] == "o" {
+					if board[col][row+1] == "★" {
 						blink++
 					}
 				case col == 19 && row == 19: /*bottom right*/
 					// nothing + 1
-					if board[col-1][row-1] == "o" {
+					if board[col-1][row-1] == "★" {
 						blink++
 					}
-					if board[col][row-1] == "o" {
+					if board[col][row-1] == "★" {
 						blink++
 					}
-					if board[col-1][row] == "o" {
+					if board[col-1][row] == "★" {
 						blink++
 					}
 				case col == 0 && row == 19:
 					// no col - 1, and no row + 1
-					if board[col+1][row-1] == "o" {
+					if board[col+1][row-1] == "★" {
 						blink++
 					}
-					if board[col][row-1] == "o" {
+					if board[col][row-1] == "★" {
 						blink++
 					}
-					if board[col+1][row] == "o" {
+					if board[col+1][row] == "★" {
 						blink++
 					}
 				case col == 0:
 					// no col - 1
-					if board[col+1][row] == "o" {
+					if board[col+1][row] == "★" {
 						blink++
 					}
-					if board[col+1][row+1] == "o" {
+					if board[col+1][row+1] == "★" {
 						blink++
 					}
-					if board[col+1][row-1] == "o" {
+					if board[col+1][row-1] == "★" {
 						blink++
 					}
-					if board[col][row+1] == "o" {
+					if board[col][row+1] == "" {
 						blink++
 					}
-					if board[col][row-1] == "o" {
+					if board[col][row-1] == "★" {
 						blink++
 					}
 				case row == 0:
 					// no row -
-					if board[col+1][row+1] == "o" {
+					if board[col+1][row+1] == "★" {
 						blink++
 					}
-					if board[col+1][row] == "o" {
+					if board[col+1][row] == "★" {
 						blink++
 					}
-					if board[col-1][row+1] == "o" {
+					if board[col-1][row+1] == "★" {
 						blink++
 					}
-					if board[col-1][row] == "o" {
+					if board[col-1][row] == "★" {
 						blink++
 					}
-					if board[col][row+1] == "o" {
+					if board[col][row+1] == "★" {
 						blink++
 					}
 				case col == 19:
 					// no col +
-					if board[col-1][row] == "o" {
+					if board[col-1][row] == "★" {
 						blink++
 					}
-					if board[col-1][row+1] == "o" {
+					if board[col-1][row+1] == "★" {
 						blink++
 					}
-					if board[col-1][row-1] == "o" {
+					if board[col-1][row-1] == "★" {
 						blink++
 					}
-					if board[col][row+1] == "o" {
+					if board[col][row+1] == "★" {
 						blink++
 					}
-					if board[col][row-1] == "o" {
+					if board[col][row-1] == "★" {
 						blink++
 					}
 				case row == 19:
 					// no row +
-					if board[col+1][row-1] == "o" {
+					if board[col+1][row-1] == "★" {
 						blink++
 					}
-					if board[col+1][row] == "o" {
+					if board[col+1][row] == "★" {
 						blink++
 					}
-					if board[col-1][row-1] == "o" {
+					if board[col-1][row-1] == "★" {
 						blink++
 					}
-					if board[col-1][row] == "o" {
+					if board[col-1][row] == "★" {
 						blink++
 					}
-					if board[col][row-1] == "o" {
+					if board[col][row-1] == "★" {
 						blink++
 					}
 				default:
-					if board[col][row-1] == "o" {
+					if board[col][row-1] == "★" {
 						blink++
 					}
-					if board[col-1][row-1] == "o" {
+					if board[col-1][row-1] == "★" {
 						blink++
 					}
-					if board[col-1][row] == "o" {
+					if board[col-1][row] == "★" {
 						blink++
 					}
-					if board[col-1][row+1] == "o" {
+					if board[col-1][row+1] == "★" {
 						blink++
 					}
-					if board[col][row+1] == "o" {
+					if board[col][row+1] == "★" {
 						blink++
 					}
-					if board[col+1][row+1] == "o" {
+					if board[col+1][row+1] == "★" {
 						blink++
 					}
-					if board[col+1][row] == "o" {
+					if board[col+1][row] == "★" {
 						blink++
 					}
-					if board[col+1][row-1] == "o" {
+					if board[col+1][row-1] == "★" {
 						blink++
 					}
 				}
 				survives := false
 				born := false
 				for sss := range sliceS {
-					if board[col][row] == "o" {
+					if board[col][row] == "★" {
 						if blink == sliceS[sss] {
 							survives = true
 						}
 					}
 				}
 				if !survives {
-					ford[col][row] = "*"
+					ford[col][row] = "☆"
 				}
 				for bbb := range sliceB {
-					if board[col][row] == "*" {
+					if board[col][row] == "☆" {
 						if blink == sliceB[bbb] {
 							born = true
 						}
 						if born {
-							ford[col][row] = "o"
+							ford[col][row] = "★"
 						}
 					}
 				}
@@ -183,7 +183,7 @@ func iterate(board [20][20]string, sliceS, sliceB []int, speed float64) {
 			stink := 0
 			for col := 0; col < 20; col++ {
 				for row := 0; row < 20; row++ {
-					if board[col][row] == "o" {
+					if board[col][row] == "★" {
 						stink++
 					}
 				}
@@ -215,7 +215,7 @@ func iterate(board [20][20]string, sliceS, sliceB []int, speed float64) {
 		screen.Clear()
 		for col := 0; col < 20; col++ {
 			for row := 0; row < 20; row++ {
-				if board[col][row] == "o" {
+				if board[col][row] == "★" {
 					lord[col][row] = c.Sprint(lord[col][row])
 				}
 			}
